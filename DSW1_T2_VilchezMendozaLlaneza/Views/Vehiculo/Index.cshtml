@@ -1,0 +1,216 @@
+﻿@model IEnumerable<DSW1_T2_VilchezMendozaLlaneza.Models.Vehiculo>
+
+@{
+    ViewData["Title"] = "Listado de vehículos";
+}
+
+<div class="container mt-4">
+
+    <h2>Gestión de vehículos</h2>
+
+    <p class="text-muted">
+        Mantenimiento de vehículos registrados
+    </p>
+    <div class="row g-3 mb-4 mt-2">
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="indicador indicador-total">
+                <div class="indicador-titulo">
+                    Total de vehículos
+                </div>
+
+                <div class="indicador-numero">
+                    @ViewBag.TotalVehiculos
+                </div>
+
+                <div class="indicador-descripcion">
+                    Vehículos registrados
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="indicador indicador-disponible">
+                <div class="indicador-titulo">
+                    Disponibles
+                </div>
+
+                <div class="indicador-numero">
+                    @ViewBag.Disponibles
+                </div>
+
+                <div class="indicador-descripcion">
+                    Listos para reservar
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="indicador indicador-reservado">
+                <div class="indicador-titulo">
+                    Reservados
+                </div>
+
+                <div class="indicador-numero">
+                    @ViewBag.Reservados
+                </div>
+
+                <div class="indicador-descripcion">
+                    Reservas activas
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="indicador indicador-mantenimiento">
+                <div class="indicador-titulo">
+                    Mantenimiento
+                </div>
+
+                <div class="indicador-numero">
+                    @ViewBag.Mantenimiento
+                </div>
+
+                <div class="indicador-descripcion">
+                    Temporalmente no disponibles
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-info">
+            @TempData["Mensaje"]
+        </div>
+    }
+
+    <div class="mb-3">
+        <a asp-action="Crear" class="btn btn-primary">
+            Registrar vehículo
+        </a>
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Placa</th>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Año</th>
+                    <th>Precio</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@item.Placa</td>
+                        <td>@item.Marca</td>
+                        <td>@item.Modelo</td>
+                        <td>@item.Anio</td>
+                        <td>@item.Precio.ToString("N2")</td>
+
+                        <td>
+                            @if (item.Estado == "Disponible")
+                            {
+                                <span class="badge bg-success">
+                                    Disponible
+                                </span>
+                            }
+                            else if (item.Estado == "Reservado")
+                            {
+                                <span class="badge bg-warning text-dark">
+                                    Reservado
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">
+                                    Mantenimiento
+                                </span>
+                            }
+                        </td>
+
+                        <td>
+                            <a asp-action="Editar"
+                               asp-route-id="@item.Id"
+                               class="btn btn-warning btn-sm">
+                                Editar
+                            </a>
+
+                            <form asp-action="Eliminar"
+                                  asp-route-id="@item.Id"
+                                  method="post"
+                                  class="d-inline"
+                                  onsubmit="return confirm('¿Desea eliminar este vehículo?');">
+
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm">
+                                    Eliminar
+                                </button>
+
+                            </form>
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+        <div class="d-flex justify-content-between
+            align-items-center mt-4">
+
+            <p class="text-muted mb-0">
+                Total de vehículos: @ViewBag.cantidadElementos
+            </p>
+
+            <nav>
+                <ul class="pagination mb-0">
+
+                    @for (int i = 0; i < ViewBag.cantidadPaginas; i++)
+                    {
+                        <li class="page-item
+                            @(i == ViewBag.paginaActual ? "active" : "")">
+
+                            <a class="page-link"
+                               asp-action="Index"
+                               asp-route-pagina="@i">
+                                @(i + 1)
+                            </a>
+
+                        </li>
+                    }
+
+                </ul>
+            </nav>
+
+        </div>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning">
+            No existen vehículos registrados.
+        </div>
+    }
+
+</div>

@@ -1,0 +1,160 @@
+﻿@model IEnumerable<DSW1_T2_VilchezMendozaLlaneza.Models.Vehiculo>
+
+@{
+    ViewData["Title"] = "Buscar vehículos";
+}
+
+<div class="container mt-4">
+
+    <h2>Buscar vehículos</h2>
+
+    <p class="text-muted">
+        Encuentre un vehículo por su marca y modelo.
+    </p>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <form asp-action="Buscar" method="get">
+
+                <div class="row align-items-end">
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Marca</label>
+                        <input type="text"
+                               name="marca"
+                               value="@ViewBag.Marca"
+                               class="form-control"
+                               placeholder="Ej. Toyota" />
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Modelo</label>
+                        <input type="text"
+                               name="modelo"
+                               value="@ViewBag.Modelo"
+                               class="form-control"
+                               placeholder="Ej. Corolla" />
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+
+                        <button type="submit"
+                                class="btn btn-primary">
+                            Buscar
+                        </button>
+
+                        <a asp-action="Buscar"
+                           class="btn btn-outline-secondary">
+                            Limpiar
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <h5>Resultados de búsqueda (@ViewBag.cantidadElementos)</h5>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Placa</th>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Año</th>
+                    <th>Precio</th>
+                    <th>Estado</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Placa</td>
+                        <td>@item.Marca</td>
+                        <td>@item.Modelo</td>
+                        <td>@item.Anio</td>
+                        <td>@item.Precio.ToString("N2")</td>
+
+                        <td>
+                            @if (item.Estado == "Disponible")
+                            {
+                                <span class="badge bg-success">
+                                    Disponible
+                                </span>
+                            }
+                            else if (item.Estado == "Reservado")
+                            {
+                                <span class="badge bg-warning text-dark">
+                                    Reservado
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">
+                                    Mantenimiento
+                                </span>
+                            }
+                        </td>
+
+                        <td>
+                            <a asp-action="Detalle"
+                               asp-route-id="@item.Id"
+                               class="btn btn-primary btn-sm">
+                                Ver detalle
+                            </a>
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+        <nav class="mt-4">
+            <ul class="pagination justify-content-center">
+
+                @for (int i = 0; i < ViewBag.cantidadPaginas; i++)
+                {
+                    <li class="page-item
+                        @(i == ViewBag.paginaActual ? "active" : "")">
+
+                        <a class="page-link"
+                           asp-action="Buscar"
+                           asp-route-pagina="@i"
+                           asp-route-marca="@ViewBag.Marca"
+                           asp-route-modelo="@ViewBag.Modelo">
+                            @(i + 1)
+                        </a>
+
+                    </li>
+                }
+
+            </ul>
+        </nav>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning">
+            No se encontraron vehículos con los datos ingresados.
+        </div>
+    }
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Volver al listado
+    </a>
+
+</div>

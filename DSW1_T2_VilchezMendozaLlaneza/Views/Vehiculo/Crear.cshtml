@@ -1,0 +1,107 @@
+﻿@model DSW1_T2_VilchezMendozaLlaneza.Models.Vehiculo
+
+@{
+    ViewData["Title"] = "Registrar vehículo";
+}
+
+<div class="container mt-4">
+
+    <h2>Registrar vehículo</h2>
+
+    <p class="text-muted">
+        Complete los datos del nuevo vehículo.
+    </p>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form asp-action="Crear" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger">
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Placa" class="form-label"></label>
+                        <input asp-for="Placa"
+                               class="form-control"
+                               placeholder="Ej. ABC-123" />
+                        <span asp-validation-for="Placa"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Marca" class="form-label"></label>
+                        <input asp-for="Marca"
+                               class="form-control"
+                               placeholder="Ej. Toyota" />
+                        <span asp-validation-for="Marca"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Modelo" class="form-label"></label>
+                        <input asp-for="Modelo"
+                               class="form-control"
+                               placeholder="Ej. Corolla" />
+                        <span asp-validation-for="Modelo"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Anio" class="form-label"></label>
+                        <input asp-for="Anio"
+                               type="number"
+                               class="form-control"
+                               placeholder="Ej. 2025" />
+                        <span asp-validation-for="Anio"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Precio" class="form-label"></label>
+                        <input asp-for="Precio"
+                               class="form-control"
+                               placeholder="Ej. 85000" />
+                        <span asp-validation-for="Precio"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Estado" class="form-label"></label>
+
+                        <select asp-for="Estado" class="form-select">
+                            <option value="">Seleccione un estado</option>
+                            <option value="Disponible">Disponible</option>
+                            <option value="Reservado">Reservado</option>
+                            <option value="Mantenimiento">Mantenimiento</option>
+                        </select>
+
+                        <span asp-validation-for="Estado"
+                              class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <button type="submit" class="btn btn-success">
+                    Guardar vehículo
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Volver al listado
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

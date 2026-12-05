@@ -1,0 +1,141 @@
+﻿@model DSW1_T2_VilchezMendozaLlaneza.Models.Vehiculo
+
+@{
+    ViewData["Title"] = "Detalle del vehículo";
+}
+
+<div class="container mt-4">
+
+    <h2>Detalle del vehículo</h2>
+
+    <p class="text-muted">
+        Consulte la información y disponibilidad del vehículo.
+    </p>
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-info">
+            @TempData["Mensaje"]
+        </div>
+    }
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">@Model.Marca @Model.Modelo</h4>
+        </div>
+
+        <div class="card-body">
+
+            <dl class="row">
+
+                <dt class="col-sm-4">Identificador</dt>
+                <dd class="col-sm-8">@Model.Id</dd>
+
+                <dt class="col-sm-4">Placa</dt>
+                <dd class="col-sm-8">@Model.Placa</dd>
+
+                <dt class="col-sm-4">Marca</dt>
+                <dd class="col-sm-8">@Model.Marca</dd>
+
+                <dt class="col-sm-4">Modelo</dt>
+                <dd class="col-sm-8">@Model.Modelo</dd>
+
+                <dt class="col-sm-4">Año</dt>
+                <dd class="col-sm-8">@Model.Anio</dd>
+
+                <dt class="col-sm-4">Precio</dt>
+                <dd class="col-sm-8">
+                    @Model.Precio.ToString("N2")
+                </dd>
+
+                <dt class="col-sm-4">Estado</dt>
+
+                <dd class="col-sm-8">
+
+                    @if (Model.Estado == "Disponible")
+                    {
+                        <span class="badge bg-success">
+                            Disponible
+                        </span>
+                    }
+                    else if (Model.Estado == "Reservado")
+                    {
+                        <span class="badge bg-warning text-dark">
+                            Reservado
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">
+                            Mantenimiento
+                        </span>
+                    }
+
+                </dd>
+
+            </dl>
+
+            <hr />
+
+            @if (Model.Estado == "Disponible")
+            {
+                <div class="alert alert-success">
+                    El vehículo se encuentra disponible para reservar.
+                </div>
+
+                <form asp-action="Reservar"
+                      asp-route-id="@Model.Id"
+                      method="post"
+                      class="d-inline"
+                      onsubmit="return confirm('¿Desea reservar este vehículo?');">
+
+                    <button type="submit"
+                            class="btn btn-success">
+                        Reservar vehículo
+                    </button>
+
+                </form>
+            }
+            else if (Model.Estado == "Reservado")
+            {
+                <div class="alert alert-warning">
+                    Este vehículo tiene una reserva activa.
+                </div>
+
+                <form asp-action="FinalizarReserva"
+                      asp-route-id="@Model.Id"
+                      method="post"
+                      class="d-inline"
+                      onsubmit="return confirm('¿Desea finalizar la reserva?');">
+
+                    <button type="submit"
+                            class="btn btn-warning">
+                        Finalizar reserva
+                    </button>
+
+                </form>
+            }
+            else
+            {
+                <div class="alert alert-danger">
+                    El vehículo se encuentra en mantenimiento
+                    y no puede reservarse.
+                </div>
+            }
+
+            <a asp-action="Buscar"
+               class="btn btn-secondary">
+                Volver a buscar
+            </a>
+
+            <a asp-action="Index"
+               class="btn btn-outline-dark">
+                Volver al listado
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

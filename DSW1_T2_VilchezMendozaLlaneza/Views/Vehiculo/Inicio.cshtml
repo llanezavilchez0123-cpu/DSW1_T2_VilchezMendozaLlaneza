@@ -1,0 +1,203 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+
+    int total = ViewBag.TotalVehiculos;
+    int disponibles = ViewBag.Disponibles;
+    int reservados = ViewBag.Reservados;
+    int mantenimiento = ViewBag.Mantenimiento;
+
+    double pDisponible = total > 0
+        ? disponibles * 100.0 / total : 0;
+
+    double pReservado = total > 0
+        ? reservados * 100.0 / total : 0;
+
+    double pMantenimiento = total > 0
+        ? mantenimiento * 100.0 / total : 0;
+}
+
+<div class="container mt-4">
+
+    <section class="inicio-hero mb-4">
+
+        <span class="inicio-etiqueta">
+            SISTEMA DE ADMINISTRACIÓN VEHICULAR
+        </span>
+
+        <h1>Bienvenida a AutoGestión</h1>
+
+        <p>
+            Gestiona tu flota vehicular, consulta la
+            disponibilidad y administra las reservas
+            desde un solo lugar.
+        </p>
+
+        <a asp-action="Index" class="btn btn-primary">
+            Gestionar vehículos
+        </a>
+
+        <a asp-action="Buscar"
+           class="btn btn-outline-light">
+            Consultar disponibilidad
+        </a>
+
+    </section>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-lg-3 col-md-6">
+            <div class="indicador indicador-total">
+                <div class="indicador-titulo">
+                    Total de vehículos
+                </div>
+                <div class="indicador-numero">@total</div>
+                <div class="indicador-descripcion">
+                    Vehículos registrados
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="indicador indicador-disponible">
+                <div class="indicador-titulo">
+                    Disponibles
+                </div>
+                <div class="indicador-numero">@disponibles</div>
+                <div class="indicador-descripcion">
+                    Listos para reservar
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="indicador indicador-reservado">
+                <div class="indicador-titulo">
+                    Reservados
+                </div>
+                <div class="indicador-numero">@reservados</div>
+                <div class="indicador-descripcion">
+                    Reservas activas
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="indicador indicador-mantenimiento">
+                <div class="indicador-titulo">
+                    Mantenimiento
+                </div>
+                <div class="indicador-numero">@mantenimiento</div>
+                <div class="indicador-descripcion">
+                    Temporalmente no disponibles
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <h4 class="fw-bold mb-3">Accesos rápidos</h4>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="acceso-icono">🚘</div>
+                    <h5>Gestionar vehículos</h5>
+                    <p class="text-muted">
+                        Consulta, edita y elimina los
+                        vehículos registrados.
+                    </p>
+                    <a asp-action="Index"
+                       class="btn btn-outline-primary">
+                        Ir a vehículos
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="acceso-icono">＋</div>
+                    <h5>Registrar vehículo</h5>
+                    <p class="text-muted">
+                        Incorpora nuevos vehículos
+                        al sistema.
+                    </p>
+                    <a asp-action="Crear"
+                       class="btn btn-outline-primary">
+                        Nuevo registro
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="acceso-icono">📅</div>
+                    <h5>Búsqueda y reservas</h5>
+                    <p class="text-muted">
+                        Consulta la disponibilidad
+                        y administra las reservas.
+                    </p>
+                    <a asp-action="Buscar"
+                       class="btn btn-outline-primary">
+                        Buscar vehículos
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="card-body">
+
+            <h4 class="fw-bold mb-4">
+                Distribución de la flota
+            </h4>
+
+            <div class="d-flex justify-content-between mb-2">
+                <span>Disponibles</span>
+                <strong class="text-success">
+                    @pDisponible.ToString("N1")%
+                </strong>
+            </div>
+
+            <progress class="barra-disponible"
+                      value="@disponibles"
+                      max="@Math.Max(total, 1)">
+            </progress>
+
+            <div class="d-flex justify-content-between mb-2 mt-3">
+                <span>Reservados</span>
+                <strong class="text-warning">
+                    @pReservado.ToString("N1")%
+                </strong>
+            </div>
+
+            <progress class="barra-reservado"
+                      value="@reservados"
+                      max="@Math.Max(total, 1)">
+            </progress>
+
+            <div class="d-flex justify-content-between mb-2 mt-3">
+                <span>Mantenimiento</span>
+                <strong class="text-danger">
+                    @pMantenimiento.ToString("N1")%
+                </strong>
+            </div>
+
+            <progress class="barra-mantenimiento"
+                      value="@mantenimiento"
+                      max="@Math.Max(total, 1)">
+            </progress>
+
+        </div>
+
+    </div>
+
+</div>
